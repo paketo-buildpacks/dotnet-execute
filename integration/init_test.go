@@ -59,6 +59,14 @@ var settings struct {
 			Online string
 		}
 	}
+	// Apps holds the paths to apps that are published from source in the
+	// testdata directory with `dotnet publish` when the suite starts.
+	Apps struct {
+		FrameworkDependentDeployment8 string
+		FrameworkDependentExecutable8 string
+		FrameworkDependentExecutable9 string
+		SelfContained8                string
+	}
 }
 
 func TestIntegration(t *testing.T) {
@@ -117,6 +125,39 @@ func TestIntegration(t *testing.T) {
 	settings.Buildpacks.Vsdbg.Online, err = buildpackStore.Get.
 		Execute(settings.Config.Vsdbg)
 	Expect(err).ToNot(HaveOccurred())
+
+	publish := func(sdkImage, project string, args ...string) string {
+		path, err := dotnetPublish(sdkImage, filepath.Join("testdata", project), args...)
+		Expect(err).NotTo(HaveOccurred())
+		t.Cleanup(func() { Expect(os.RemoveAll(path)).To(Succeed()) })
+		return path
+	}
+
+	// See the README.md in each of these testdata directories for how the apps
+	// were generated.
+	settings.Apps.FrameworkDependentDeployment8 = publish(
+		"mcr.microsoft.com/dotnet/sdk:8.0", "source_8",
+		"--self-contained", "false",
+		"--property:UseAppHost=false",
+	)
+
+	settings.Apps.FrameworkDependentExecutable8 = publish(
+		"mcr.microsoft.com/dotnet/sdk:8.0", "source_8",
+		"--self-contained", "false",
+		"--runtime", linuxRuntimeIdentifier(),
+	)
+
+	settings.Apps.FrameworkDependentExecutable9 = publish(
+		"mcr.microsoft.com/dotnet/sdk:9.0", "source_9",
+		"--self-contained", "false",
+		"--runtime", linuxRuntimeIdentifier(),
+	)
+
+	settings.Apps.SelfContained8 = publish(
+		"mcr.microsoft.com/dotnet/sdk:8.0", "webapp_8",
+		"--self-contained", "true",
+		"--runtime", linuxRuntimeIdentifier(),
+	)
 
 	SetDefaultEventuallyTimeout(10 * time.Second)
 

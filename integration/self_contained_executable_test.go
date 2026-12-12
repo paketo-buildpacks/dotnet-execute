@@ -3,7 +3,6 @@ package integration_test
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"testing"
 
 	"github.com/paketo-buildpacks/occam"
@@ -52,7 +51,7 @@ func testSelfContainedExecutable(t *testing.T, context spec.G, it spec.S) {
 		context("when the self-contained executable uses .NET 8", func() {
 			it("builds and runs successfully", func() {
 				var err error
-				source, err = occam.Source(filepath.Join("testdata", "self_contained_8"))
+				source, err = occam.Source(settings.Apps.SelfContained8)
 				Expect(err).NotTo(HaveOccurred())
 
 				var logs fmt.Stringer

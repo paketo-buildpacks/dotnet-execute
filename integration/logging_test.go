@@ -3,7 +3,6 @@ package integration_test
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"testing"
 
 	"github.com/paketo-buildpacks/occam"
@@ -48,7 +47,7 @@ func testLogging(t *testing.T, context spec.G, it spec.S) {
 
 		it("presents the expected log output", func() {
 			var err error
-			source, err = occam.Source(filepath.Join("testdata", "self_contained_8"))
+			source, err = occam.Source(settings.Apps.SelfContained8)
 			Expect(err).NotTo(HaveOccurred())
 
 			var logs fmt.Stringer

@@ -3,7 +3,6 @@ package integration_test
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"testing"
 
 	"github.com/paketo-buildpacks/occam"
@@ -52,7 +51,7 @@ func testFrameworkDependentExecutable(t *testing.T, context spec.G, it spec.S) {
 		context("when the app is a .NET 8 framework dependent executable", func() {
 			it("builds and runs successfully", func() {
 				var err error
-				source, err = occam.Source(filepath.Join("testdata", "framework_dependent_executable_8"))
+				source, err = occam.Source(settings.Apps.FrameworkDependentExecutable8)
 				Expect(err).NotTo(HaveOccurred())
 
 				var logs fmt.Stringer
@@ -80,7 +79,7 @@ func testFrameworkDependentExecutable(t *testing.T, context spec.G, it spec.S) {
 		context("when the app is a .NET 9 framework dependent executable", func() {
 			it("builds and runs successfully", func() {
 				var err error
-				source, err = occam.Source(filepath.Join("testdata", "framework_dependent_executable_9"))
+				source, err = occam.Source(settings.Apps.FrameworkDependentExecutable9)
 				Expect(err).NotTo(HaveOccurred())
 
 				var logs fmt.Stringer
@@ -114,7 +113,7 @@ func testFrameworkDependentExecutable(t *testing.T, context spec.G, it spec.S) {
 
 			it("adds a default start process with watchexec and names the normal start process no-reload", func() {
 				var err error
-				source, err = occam.Source(filepath.Join("testdata", "framework_dependent_executable_8"))
+				source, err = occam.Source(settings.Apps.FrameworkDependentExecutable8)
 				Expect(err).NotTo(HaveOccurred())
 
 				var logs fmt.Stringer
@@ -138,7 +137,7 @@ func testFrameworkDependentExecutable(t *testing.T, context spec.G, it spec.S) {
 					return logs.String()
 				}).Should(ContainSubstring(`Now listening on: http://0.0.0.0:8080`))
 
-				noReloadContainer, err = docker.Container.Run.WithEntrypoint("framework_dependent_8").Execute(image.ID)
+				noReloadContainer, err = docker.Container.Run.WithEntrypoint("source_8").Execute(image.ID)
 				Expect(err).NotTo(HaveOccurred())
 
 				Eventually(func() string {
