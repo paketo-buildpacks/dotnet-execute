@@ -2,6 +2,7 @@ package integration_test
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -21,12 +22,19 @@ import (
 // the SDK in a container means that no .NET SDK needs to be installed on the
 // machine running the integration tests, only Docker (which the tests already
 // require).
-func dotnetPublish(sdkImage, projectDir string, args ...string) (string, error) {
+func dotnetPublish(sdkImage, projectDir string, args ...string) (output string, err error) {
 	source, err := occam.Source(projectDir)
 	if err != nil {
 		return "", err
 	}
-	defer os.RemoveAll(source)
+	defer func() {
+		// The copied source is only needed while publishing. If it cannot be
+		// removed, report the failure and do not leave the output behind either.
+		if removeErr := os.RemoveAll(source); removeErr != nil {
+			err = errors.Join(err, removeErr, os.RemoveAll(output))
+			output = ""
+		}
+	}()
 
 	// Make sure stale restore/build outputs checked into the repository do not
 	// leak into the published app.
@@ -37,7 +45,7 @@ func dotnetPublish(sdkImage, projectDir string, args ...string) (string, error) 
 		}
 	}
 
-	output, err := os.MkdirTemp("", "dotnet-publish")
+	output, err = os.MkdirTemp("", "dotnet-publish")
 	if err != nil {
 		return "", err
 	}
@@ -68,8 +76,8 @@ func dotnetPublish(sdkImage, projectDir string, args ...string) (string, error) 
 	cmd.Stdout = &logs
 	cmd.Stderr = &logs
 	if err := cmd.Run(); err != nil {
-		os.RemoveAll(output)
-		return "", fmt.Errorf("failed to publish %s with %s: %w\n%s", projectDir, sdkImage, err, logs.String())
+		publishErr := fmt.Errorf("failed to publish %s with %s: %w\n%s", projectDir, sdkImage, err, logs.String())
+		return "", errors.Join(publishErr, os.RemoveAll(output))
 	}
 
 	return output, nil
