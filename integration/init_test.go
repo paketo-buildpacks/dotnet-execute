@@ -148,7 +148,7 @@ func TestIntegration(t *testing.T) {
 	)
 
 	settings.Apps.FrameworkDependentExecutable11 = publish(
-		"mcr.microsoft.com/dotnet/sdk:11.0-preview", "source_11",
+		"mcr.microsoft.com/dotnet/sdk:11.0", "source_11",
 		"--self-contained", "false",
 		"--runtime", linuxRuntimeIdentifier(),
 	)

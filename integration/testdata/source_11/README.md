@@ -1,4 +1,4 @@
-This app was generated with the .NET SDK version 11.0.100-preview.7.26381.103 by running:
+This app was generated with the .NET SDK version 11.0.101 by running:
 ```
 dotnet new mvc -o source_11
 ```
