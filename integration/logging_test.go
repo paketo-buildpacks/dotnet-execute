@@ -47,7 +47,7 @@ func testLogging(t *testing.T, context spec.G, it spec.S) {
 
 		it("presents the expected log output", func() {
 			var err error
-			source, err = occam.Source(settings.Apps.SelfContained8)
+			source, err = occam.Source(settings.Apps.SelfContained10)
 			Expect(err).NotTo(HaveOccurred())
 
 			var logs fmt.Stringer
@@ -79,7 +79,7 @@ func testLogging(t *testing.T, context spec.G, it spec.S) {
 				"    application/vnd.syft+json",
 				"",
 				"  Assigning launch processes:",
-				`    webapp_8 (default): /workspace/webapp_8`,
+				`    webapp_10 (default): /workspace/webapp_10`,
 				"",
 				"  Setting up layer 'port-chooser'",
 				"    Available at app launch: true",

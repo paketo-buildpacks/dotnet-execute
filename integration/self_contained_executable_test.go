@@ -48,10 +48,10 @@ func testSelfContainedExecutable(t *testing.T, context spec.G, it spec.S) {
 			Expect(os.RemoveAll(source)).To(Succeed())
 		})
 
-		context("when the self-contained executable uses .NET 8", func() {
+		context("when the self-contained executable uses .NET 10", func() {
 			it("builds and runs successfully", func() {
 				var err error
-				source, err = occam.Source(settings.Apps.SelfContained8)
+				source, err = occam.Source(settings.Apps.SelfContained10)
 				Expect(err).NotTo(HaveOccurred())
 
 				var logs fmt.Stringer

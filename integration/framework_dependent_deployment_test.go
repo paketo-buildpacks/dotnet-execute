@@ -26,7 +26,7 @@ func testFrameworkDependentDeployment(t *testing.T, context spec.G, it spec.S) {
 		docker = occam.NewDocker()
 	})
 
-	context("when building a default .NET 8 FDD app", func() {
+	context("when building a default .NET 10 FDD app", func() {
 		var (
 			image     occam.Image
 			container occam.Container
@@ -50,7 +50,7 @@ func testFrameworkDependentDeployment(t *testing.T, context spec.G, it spec.S) {
 
 		it("builds and runs successfully", func() {
 			var err error
-			source, err = occam.Source(settings.Apps.FrameworkDependentDeployment8)
+			source, err = occam.Source(settings.Apps.FrameworkDependentDeployment10)
 			Expect(err).NotTo(HaveOccurred())
 
 			var logs fmt.Stringer
