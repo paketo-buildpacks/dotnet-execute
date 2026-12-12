@@ -10,8 +10,6 @@ import (
 	"strconv"
 
 	"github.com/paketo-buildpacks/occam"
-
-	. "github.com/onsi/gomega"
 )
 
 // dotnetPublish publishes the .NET project found in projectDir by running
@@ -28,7 +26,7 @@ func dotnetPublish(sdkImage, projectDir string, args ...string) (string, error) 
 	if err != nil {
 		return "", err
 	}
-	defer Expect(os.RemoveAll(source)).To(Succeed())
+	defer os.RemoveAll(source)
 
 	// Make sure stale restore/build outputs checked into the repository do not
 	// leak into the published app.
@@ -70,7 +68,7 @@ func dotnetPublish(sdkImage, projectDir string, args ...string) (string, error) 
 	cmd.Stdout = &logs
 	cmd.Stderr = &logs
 	if err := cmd.Run(); err != nil {
-		Expect(os.RemoveAll(output)).To(Succeed())
+		os.RemoveAll(output)
 		return "", fmt.Errorf("failed to publish %s with %s: %w\n%s", projectDir, sdkImage, err, logs.String())
 	}
 
