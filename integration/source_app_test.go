@@ -49,10 +49,10 @@ func testSourceApp(t *testing.T, context spec.G, it spec.S) {
 			Expect(os.RemoveAll(source)).To(Succeed())
 		})
 
-		context("when .NET 8 is the desired framework", func() {
+		context("when .NET 10 is the desired framework", func() {
 			it("builds and runs successfully", func() {
 				var err error
-				source, err = occam.Source(filepath.Join("testdata", "source_8"))
+				source, err = occam.Source(filepath.Join("testdata", "source_10"))
 				Expect(err).NotTo(HaveOccurred())
 
 				var logs fmt.Stringer
@@ -85,7 +85,7 @@ func testSourceApp(t *testing.T, context spec.G, it spec.S) {
 				})
 				it("builds and runs successfully", func() {
 					var err error
-					source, err = occam.Source(filepath.Join("testdata", "source_8"))
+					source, err = occam.Source(filepath.Join("testdata", "source_10"))
 					Expect(err).NotTo(HaveOccurred())
 
 					var logs fmt.Stringer
@@ -129,10 +129,10 @@ func testSourceApp(t *testing.T, context spec.G, it spec.S) {
 			})
 		})
 
-		context("when .NET 9 is the desired framework", func() {
+		context("when .NET 11 is the desired framework", func() {
 			it("builds and runs successfully", func() {
 				var err error
-				source, err = occam.Source(filepath.Join("testdata", "source_9"))
+				source, err = occam.Source(filepath.Join("testdata", "source_11"))
 				Expect(err).NotTo(HaveOccurred())
 
 				var logs fmt.Stringer
